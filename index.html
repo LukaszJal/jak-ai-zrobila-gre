@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak AI zrobiła świąteczną grę</title>
+<meta name="claude:search" content="Animowana prezentacja (15 slajdów) o tym, jak przy pomocy AI zbudować własną świąteczną grę imprezową na telewizor i telefony: proces krok po kroku, gotowe prompty do skopiowania, zasady trzech gier, personalizacja pod rodzinę, oprawa z AI, wdrożenie na Railway i pomysły na kolejne gry. Ciemne, zimowe tło z padającym śniegiem i ilustracjami 3D; slajdy przełącza się strzałkami.">
+<meta name="description" content="Jak przy pomocy AI zrobić własną świąteczną grę na TV i telefony: proces, prompty, personalizacja, oprawa, Railway, pomysły na gry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="viewport">
+<div id="stage">
+
+<!-- 1. TYTUŁ -->
+<section class="slide bg" style="--bg:url(img/hero.webp)">
+  <div class="shade left"></div>
+  <div class="content title-slide">
+    <div class="kicker in">🎄 Prezentacja</div>
+    <h1 class="in" style="--d:1">Jak <span class="gold">AI</span> zrobiła<br>świąteczną grę</h1>
+    <p class="lead in" style="--d:2">Od pomysłu do gry w internecie, przy telewizorze i telefonach.<br>Kod, pytania, grafiki, testy i wdrożenie zrobiła AI. Człowiek wymyślał i podejmował decyzje.</p>
+    <div class="chips in" style="--d:3"><span>Claude Code</span><span>Replicate</span><span>Railway</span></div>
+  </div>
+</section>
+
+<!-- 2. EFEKT -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Efekt</div>
+    <h2 class="in" style="--d:1">„Świąteczne Granie”: 3 gry na rodzinne święta</h2>
+    <div class="covers">
+      <figure class="cover in" style="--d:2"><img src="img/cover-quiz.webp" alt=""><figcaption><b>Świąteczny Quiz</b>100 pytań, 10 na grę, od 6 lat</figcaption></figure>
+      <figure class="cover in" style="--d:3"><img src="img/cover-kalambury.webp" alt=""><figcaption><b>Kalambury pod choinką</b>rysujesz palcem na telefonie</figcaption></figure>
+      <figure class="cover in" style="--d:4"><img src="img/cover-fabryka.webp" alt=""><figcaption><b>Fabryka Mikołaja</b>wspólna gra zręcznościowa</figcaption></figure>
+    </div>
+    <div class="stats">
+      <div class="stat in" style="--d:5"><b data-count="3300">0</b><span>linii kodu</span></div>
+      <div class="stat in" style="--d:6"><b data-count="100">0</b><span>pytań do quizu</span></div>
+      <div class="stat in" style="--d:7"><b data-count="60">0</b><span>haseł do kalamburów</span></div>
+      <div class="stat in" style="--d:8"><b data-count="12">0</b><span>grafik z AI</span></div>
+      <div class="stat in" style="--d:9"><b data-count="0">0</b><span>aplikacji do instalowania</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PODZIAŁ PRACY + PROCES -->
+<section class="slide bg dim" style="--bg:url(img/elf.webp)">
+  <div class="shade"></div>
+  <div class="content">
+    <div class="kicker in">Podział pracy i proces</div>
+    <h2 class="in" style="--d:1">Człowiek reżyseruje, AI robi resztę</h2>
+    <div class="duo">
+      <div class="duo-card human in" style="--d:2"><span class="big-emoji">🧑‍🎄</span><div><b>Człowiek</b><ul class="inline"><li>wymyśla grę i dla kogo jest</li><li>opisuje ją zwykłymi zdaniami</li><li>wybiera z propozycji AI</li><li>gra z rodziną i zgłasza uwagi</li></ul></div></div>
+      <div class="duo-card ai in" style="--d:3"><span class="big-emoji">🤖</span><div><b>AI</b><ul class="inline"><li>planuje</li><li>pisze kod</li><li>układa pytania</li><li>generuje grafiki</li><li>testuje</li><li>wdraża</li></ul></div></div>
+    </div>
+    <ol class="timeline">
+      <li class="in" style="--d:4"><i>💡</i><b>Pomysł</b><span>opis gry w kilku zdaniach</span></li>
+      <li class="in" style="--d:5"><i>🗺️</i><b>Plan</b><span>AI proponuje, Ty wybierasz</span></li>
+      <li class="in" style="--d:6"><i>🧱</i><b>Szkielet + quiz</b><span>pokoje, QR, pierwsza gra</span></li>
+      <li class="in" style="--d:7"><i>🎨</i><b>Kolejne gry</b><span>kalambury, fabryka</span></li>
+      <li class="in" style="--d:8"><i>🖼️</i><b>Grafiki</b><span>obrazki z AI</span></li>
+      <li class="in" style="--d:9"><i>🧪</i><b>Testy</b><span>boty grają w przeglądarce</span></li>
+      <li class="in" style="--d:10"><i>🚂</i><b>Wdrożenie</b><span>chmura, publiczny adres</span></li>
+    </ol>
+    <p class="note in" style="--d:11">Każdy krok to jedna wiadomość do AI, a potem kilka rund poprawek: „to wystaje”, „dodaj napis”, „zmień tekst”.</p>
+  </div>
+</section>
+
+<!-- 4. KROK 1: POMYSŁ -->
+<section class="slide">
+  <div class="content two">
+    <div>
+      <div class="kicker in">Krok 1 · Pomysł</div>
+      <h2 class="in" style="--d:1">Zacznij od rozmowy, nie od kodu</h2>
+      <p class="lead in" style="--d:2">Pierwsza wiadomość opisuje <b>dla kogo</b> jest gra, <b>gdzie</b> się w nią gra i <b>jakie są ograniczenia</b>. AI odpowiada planem i pytaniami.</p>
+      <ul class="ticks in" style="--d:3">
+        <li>rodziny, od 6 lat do dziadków</li>
+        <li>telewizor pokazuje grę, telefony są pilotami</li>
+        <li>dołączanie bez instalacji: kod QR i imię</li>
+        <li>wiele rodzin naraz na jednym serwerze</li>
+      </ul>
+    </div>
+    <div class="chat in" style="--d:3">
+      <div class="msg me">Chcę świąteczną grę imprezową: telewizor + telefony jako piloty. Gracze skanują QR i wpisują imię. Zaproponuj architekturę i 3 pomysły na gry dla rodzin. Najpierw plan, bez kodu. <b>Rozumiesz to?</b></div>
+      <div class="msg ai">Tak. Proponuję: <b>Node.js + Socket.IO</b>, pokoje z 4-literowym kodem, logika gry w przeglądarce TV, a serwer tylko przekazuje wiadomości. Gry: <b>Quiz</b>, <b>Kalambury</b>, <b>Fabryka Mikołaja</b>. Doprecyzuj: ile pytań, od jakiego wieku…</div>
+      <div class="msg me">Na początek quiz: 100 pytań, od 6 lat, po 10 losowych na grę. Dwie pozostałe gry z napisem „wkrótce”. <b>Czy to sensowne?</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ARCHITEKTURA -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Krok 2 · Plan od AI</div>
+    <h2 class="in" style="--d:1">Telewizor to mózg, serwer to listonosz</h2>
+    <div class="arch in" style="--d:2">
+      <svg viewBox="0 0 1600 440" class="arch-svg">
+        <path id="p1" d="M432 220 C 540 220, 560 220, 656 220" class="wire"/>
+        <path id="p2" d="M946 220 C 1060 220, 1060 86, 1168 86" class="wire"/>
+        <path id="p3" d="M946 220 C 1060 220, 1060 220, 1168 220" class="wire"/>
+        <path id="p4" d="M946 220 C 1060 220, 1060 354, 1168 354" class="wire"/>
+        <circle r="9" class="pkt a"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="9" class="pkt b"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="8" class="pkt a"><animateMotion dur="1.4s" begin=".2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="8" class="pkt b"><animateMotion dur="1.4s" begin=".9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="8" class="pkt a"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+        <circle r="8" class="pkt b"><animateMotion dur="1.4s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p2"/></animateMotion></circle>
+      </svg>
+      <div class="node tv"><div class="ico">📺</div><b>Telewizor</b><span>strona /tv w przeglądarce</span></div>
+      <div class="node srv"><div class="ico">🛰️</div><b>Serwer</b><span>Node.js + Socket.IO</span></div>
+      <div class="node ph p1"><div class="ico">📱</div><b>Ania</b></div>
+      <div class="node ph p2"><div class="ico">📱</div><b>Dziadek</b></div>
+      <div class="node ph p3"><div class="ico">📱</div><b>Kuba</b></div>
+    </div>
+    <div class="roles">
+      <div class="role r1 in" style="--d:4"><b>📺 Telewizor = mózg gry</b>Na telewizorze działa cała gra: losuje pytania, odlicza czas, liczy punkty, rysuje obrazki i fabrykę. On decyduje, co widzi każdy gracz.</div>
+      <div class="role r2 in" style="--d:5"><b>🛰️ Serwer = listonosz</b>Nie zna zasad żadnej gry. Zakłada pokoje (kod ABCD i QR) i tylko przekazuje wiadomości, np. „Ania wybrała B” do TV albo „pokaż 4 przyciski” do telefonów.</div>
+      <div class="role r3 in" style="--d:6"><b>📱 Telefon = pilot</b>Pokazuje to, co każe telewizor: przyciski, pole do rysowania albo joystick. Odsyła tylko dotknięcia gracza.</div>
+    </div>
+    <p class="note in" style="--d:7">Dlaczego tak? Prosty serwer jest tani: jedna mała maszyna obsłuży setki rodzin naraz, a nowa gra nie wymaga zmian na serwerze.</p>
+  </div>
+</section>
+
+<!-- 6. PROMPTY -->
+<section class="slide bg dim" style="--bg:url(img/scroll.webp)">
+  <div class="shade strong"></div>
+  <div class="content">
+    <div class="kicker in">Serce prezentacji</div>
+    <h2 class="in" style="--d:1">Prompty, którymi zbudowano grę</h2>
+    <div class="prompts in" style="--d:2">
+      <nav class="ptabs" id="ptabs"></nav>
+      <div class="pbox">
+        <div class="pmeta"><span id="pstep"></span><button class="copy" id="pcopy">📋 Kopiuj</button></div>
+        <pre id="ptext"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DOBRE PRAKTYKI -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Jak pisać prompty</div>
+    <h2 class="in" style="--d:1">6 zasad, które zrobiły różnicę</h2>
+    <div class="tips">
+      <div class="tip in" style="--d:2"><i>👨‍👩‍👧</i><b>Powiedz, dla kogo</b>„Od 6 lat”, „dla dziadków”: to zmienia pytania, wielkość przycisków i czytanie na głos.</div>
+      <div class="tip in" style="--d:3"><i>🗺️</i><b>Najpierw plan</b>„Najpierw plan, bez kodu”. Taniej poprawić plan niż 3000 linii.</div>
+      <div class="tip in" style="--d:4"><i>🔢</i><b>Konkretne liczby</b>100 pytań, 10 na grę, 70 s rysowania, 2 minuty zmiany. AI nie musi zgadywać.</div>
+      <div class="tip in" style="--d:5"><i>🧪</i><b>Każ jej sprawdzać</b>„Przetestuj w przeglądarce i zrób zrzuty ekranu”. Wtedy AI widzi własne błędy.</div>
+      <div class="tip in" style="--d:6"><i>🪜</i><b>Małymi krokami</b>Najpierw jedna gra, która działa, potem kolejne. Reszta na razie z napisem „wkrótce”.</div>
+      <div class="tip in" style="--d:7"><i>🙋</i><b>Pytaj o zdanie</b>„Czy to sensowne?”, „Rozumiesz to?”. AI podpowie lepsze rozwiązanie albo dopyta o szczegóły.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ZASADY GIER -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Co AI zbudowała</div>
+    <h2 class="in" style="--d:1">Zasady trzech gier w pigułce</h2>
+    <div class="games">
+      <article class="game in" style="--d:2">
+        <img src="shots/quiz-question.jpg" alt="Quiz na telewizorze">
+        <h3>❓ Świąteczny Quiz</h3>
+        <ul>
+          <li>10 losowych pytań: 4 łatwe, 4 średnie, 2 trudne</li>
+          <li>TV czyta pytanie na głos, telefon ma 4 kolorowe przyciski</li>
+          <li>szybciej = więcej punktów (500–1000)</li>
+          <li>ciekawostka po odpowiedzi, potem ranking i podium</li>
+        </ul>
+      </article>
+      <article class="game in" style="--d:3">
+        <img src="shots/kal-draw-guessed.jpg" alt="Kalambury na telewizorze">
+        <h3>✏️ Kalambury pod choinką</h3>
+        <ul>
+          <li>rysujący wybiera 1 z 3 haseł (łatwe / średnie / trudne)</li>
+          <li>rysuje palcem, a obraz pojawia się na TV na żywo</li>
+          <li>reszta zgaduje: 1 z 6 odpowiedzi, jedna próba</li>
+          <li>bonus dla rysującego za każde trafienie</li>
+        </ul>
+      </article>
+      <article class="game in" style="--d:4">
+        <img src="shots/fab-play.jpg" alt="Fabryka Mikołaja na telewizorze">
+        <h3>🏭 Fabryka Mikołaja</h3>
+        <ul>
+          <li>gra kooperacyjna: wszyscy grają do jednej bramki</li>
+          <li>telefon to joystick i przycisk turbo</li>
+          <li>łap zabawkę, zapakuj na stole, zanieś do sań</li>
+          <li>przeganiaj Krampusa, zdobywaj gwiazdki</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. WASZA GRA (treści + personalizacja) -->
+<section class="slide">
+  <div class="content two">
+    <div>
+      <div class="kicker in">Wasza gra</div>
+      <h2 class="in" style="--d:1">Gra szyta na miarę <span class="gold">Waszej</span> rodziny</h2>
+      <p class="lead in" style="--d:2">Pytania i hasła wymyśliła AI w kilka minut. To jednak zwykły plik: <b>dopiszcie własne</b>, a gra stanie się <b>Wasza</b> ❤️</p>
+      <div class="perso in" style="--d:3"><span>❓ pytania o Was</span><span>🎲 własne zasady</span><span>🧩 nowe mechaniki</span><span>📸 rodzinne zdjęcia</span><span>🧒 poziom dla każdego</span></div>
+      <p class="punch in" style="--d:4"><b class="gold">Ty decydujesz, AI wykonuje.</b> Każda zmiana to jedno zdanie w czacie.</p>
+    </div>
+    <div class="qas">
+      <div class="qa ai in" style="--d:3">
+        <span class="tag">🤖 Wymyśliła AI</span>
+        <p>Jakiego koloru jest Grinch?</p>
+        <p>Kalambury: „Renifer na nartach”</p>
+      </div>
+      <div class="qa own in" style="--d:5">
+        <span class="tag">🏠 Możecie dopisać sami</span>
+        <p>Co babcia zawsze piecze na Wigilię?</p>
+        <p>Kto w zeszłym roku zasnął przed pasterką?</p>
+        <p>Kalambury: „Tata plącze lampki na choince”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. OPRAWA -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Krok 5 · Oprawa</div>
+    <h2 class="in" style="--d:1">Grafiki, muzyka i filmy z AI</h2>
+    <div class="gallery">
+      <img class="in" style="--d:2" src="img/quiz.webp" alt="">
+      <img class="in" style="--d:3" src="img/cover-kalambury.webp" alt="">
+      <img class="in" style="--d:4" src="img/cover-fabryka.webp" alt="">
+      <img class="in" style="--d:5" src="img/train.webp" alt="">
+      <img class="in" style="--d:6" src="img/test.webp" alt="">
+      <img class="in" style="--d:7" src="img/network.webp" alt="">
+    </div>
+    <div class="media">
+      <div class="in" style="--d:8">
+        <h3>🖼️ Czym generować obrazki</h3>
+        <ul class="ticks">
+          <li><b>My:</b> Replicate (model FLUX), ułamek centa za obrazek. AI sama pisze prompty i odrzuca nieudane obrazki.</li>
+          <li><b>Za darmo:</b> Gemini, ChatGPT, Microsoft Copilot, Leonardo.ai, Ideogram mają darmowe dzienne limity, które się zmieniają.</li>
+          <li><b>Na własnym komputerze:</b> Stable Diffusion albo FLUX w ComfyUI, bez opłat.</li>
+        </ul>
+      </div>
+      <div class="extras">
+        <h3 class="in" style="--d:9">✨ Co jeszcze można wstawić do gry</h3>
+        <div class="extra in" style="--d:10"><i>🖼️</i><div><b>Własne grafiki</b>tak jak pokazał Mariusz :)</div></div>
+        <div class="extra in" style="--d:11"><i>🎵</i><div><b>Muzykę w tle</b>na przykład wygenerowaną przez Rafała</div></div>
+        <div class="extra in" style="--d:12"><i>🎬</i><div><b>Filmik na intro</b>jak ten wygenerowany przez Jacka</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. TESTY -->
+<section class="slide bg dim" style="--bg:url(img/test.webp)">
+  <div class="shade strong"></div>
+  <div class="content two">
+    <div>
+      <div class="kicker in">Krok 6 · Testy</div>
+      <h2 class="in" style="--d:1">AI testuje grę jak 4 osoby naraz</h2>
+      <ul class="ticks in" style="--d:2">
+        <li>Chrome bez okna (Puppeteer): 1 telewizor + 3–4 telefony</li>
+        <li>boty dołączają, odpowiadają, <b>rysują myszą</b> i sterują joystickiem</li>
+        <li>tryb <code>?speed=4</code> skraca czasy, więc cała gra trwa minutę</li>
+        <li>odświeżenie TV w trakcie gry sprawdza, czy gra wraca</li>
+        <li>test obciążenia: 300 pokoi naraz</li>
+        <li>zrzuty ekranu, które AI ogląda i poprawia wygląd</li>
+      </ul>
+    </div>
+    <div class="phone-shot in" style="--d:3">
+      <img src="shots/ph-kal-draw.jpg" alt="Rysowanie na telefonie">
+      <span class="badge">Tę choinkę narysował bot 🤖</span>
+    </div>
+  </div>
+</section>
+
+<!-- 12. ITERACJE -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Poprawki</div>
+    <h2 class="in" style="--d:1">Przykłady rund poprawek</h2>
+    <div class="fixes">
+      <div class="fix in" style="--d:2"><s>Powiadomienie wystawało u dołu ekranu</s><b>Na zrzucie AI zauważyła pasek i go schowała</b></div>
+      <div class="fix in" style="--d:3"><s>„Zgadłeś/aś!”, „nie zdążył(a)”</s><b>Neutralnie: „Trafione!”, „Czas minął”</b></div>
+      <div class="fix in" style="--d:4"><s>Animacja graczy migała przy każdej zmianie</s><b>Animuje się tylko nowy gracz</b></div>
+      <div class="fix in" style="--d:5"><s>Napisy na kartach gier były ucięte</s><b>Poprawiony układ i ponowny zrzut</b></div>
+      <div class="fix in" style="--d:6"><s>Grafika z logo na laptopie</s><b>Nowy prompt: „plain unbranded laptop”</b></div>
+      <div class="fix in" style="--d:7"><s>Serwer na starym Node 18</s><b>Przypięty Node 22 i ponowne wdrożenie</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. WDROŻENIE -->
+<section class="slide bg dim" style="--bg:url(img/train.webp)">
+  <div class="shade strong"></div>
+  <div class="content">
+    <div class="kicker in">Krok 7 · Wdrożenie</div>
+    <h2 class="in" style="--d:1">A gdzie to uruchomić? W chmurze ☁️</h2>
+    <p class="lead wide in" style="--d:2">Polecam darmowy <b>Railway</b>: wrzucasz kod, a po chwili gra działa pod publicznym adresem https. Nie trzeba kupować serwera ani niczego konfigurować.</p>
+    <div class="perks in" style="--d:3"><span>⚡ szybko</span><span>🧸 prosto</span><span>🆓 za darmo</span><span>🤖 Claude wgrywa sam</span></div>
+    <div class="deploy">
+      <div>
+      <ol class="steps grid4 in" style="--d:2">
+        <li><b>Plugin Railway do Claude</b>instalacja jedną komendą</li>
+        <li><b>Logowanie na Railway</b>konto przez GitHub albo e-mail</li>
+        <li><b>Claude poprosił o autoryzację</b>jedno kliknięcie w przeglądarce</li>
+        <li><b>Gra sama trafiła na serwer</b>z publicznym adresem https 🎉</li>
+      </ol>
+      <div class="term in" style="--d:3">
+        <div class="term-bar"><i></i><i></i><i></i><span>Claude Code</span></div>
+        <pre id="term" data-lines='[
+["&gt; /plugin install railway@claude-plugins-official","cmd"],
+["✓ Plugin Railway zainstalowany","ok"],
+["&gt; Wrzuć tę grę na Railway","cmd"],
+["  Otwieram logowanie Railway w przeglądarce…","out"],
+["✓ Zalogowano, autoryzacja przyznana","ok"],
+["  Tworzę projekt, buduję (Node 22), uruchamiam…","out"],
+["✓ Gotowe! https://swiateczne-granie-production.up.railway.app","ok"]
+]'></pre>
+      </div>
+    </div>
+      <div class="plan in" style="--d:3">
+      <h3>💸 Plan darmowy</h3>
+      <div class="plan-tiles">
+        <div><b>0 zł</b><span>miesięcznie, bez karty</span></div>
+        <div><b>30 dni</b><span>na start okres próbny z kredytem 5 $</span></div>
+        <div><b>0,5 GB</b><span>RAM i 1 vCPU na usługę</span></div>
+        <div><b>~1 $</b><span>miesięcznie zużywa nasza gra</span></div>
+      </div>
+      <ul class="ticks">
+        <li>płacisz tylko za zużycie; aktualne kwoty: railway.com/pricing</li>
+        <li>300 pokoi to ok. 140 MB, więc zapas jest spory</li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. POMYSŁY -->
+<section class="slide">
+  <div class="content">
+    <div class="kicker in">Inspiracje</div>
+    <h2 class="in" style="--d:1">Pomysły na kolejne rodzinne gry na kanapie</h2>
+    <div class="ideas">
+      <div class="idea-col kids in" style="--d:2">
+        <h3>👶 Dla maluchów, bez czytania</h3>
+        <p><b>🔔 Jaki to dźwięk?</b>TV gra dzwoneczki, „ho ho ho” albo skrzypienie śniegu, a dziecko stuka w pasujący obrazek</p>
+        <p><b>🎄 Ubierzmy choinkę</b>każdy dokłada bombki z telefonu na wspólną choinkę na TV; nikt nie przegrywa</p>
+        <p><b>🧦 Gdzie jest skarpeta?</b>szukanie ukrytych rzeczy na świątecznym obrazku</p>
+        <p><b>💃 Śnieżny stop</b>gra muzyka, wszyscy tańczą, a gdy ucichnie, zastygamy</p>
+      </div>
+      <div class="idea-col know in" style="--d:3">
+        <h3>❤️ Jak dobrze się znamy?</h3>
+        <p><b>🤔 Kto z nas…?</b>„Kto najdłużej śpi w święta?”: wszyscy głosują na telefonach, TV pokazuje wynik</p>
+        <p><b>🎯 Co wybrałaby mama?</b>jedna osoba odpowiada w sekrecie, a reszta zgaduje jej odpowiedź</p>
+        <p><b>👶 Kto to na zdjęciu?</b>zdjęcia z dzieciństwa, a zgadujemy, kto jest kim</p>
+        <p><b>📜 Prawda czy bajka?</b>rodzinne historie, z których jedna jest zmyślona</p>
+      </div>
+      <div class="idea-col team in" style="--d:4">
+        <h3>🛋️ Wszyscy razem</h3>
+        <p><b>📊 Rodzinna ankieta</b>najpierw każdy odpowiada na telefonie, potem drużyny zgadują najczęstsze odpowiedzi</p>
+        <p><b>🎶 Zgadnij kolędę</b>TV gra melodię bez słów, a drużyny zgadują tytuł</p>
+        <p><b>✍️ Wspólna kartka</b>każdy rysuje kawałek, a TV składa z nich kartkę świąteczną</p>
+        <p><b>❄️ Bitwa na śnieżki</b>drużyny, a telefon służy za procę</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. FINAŁ -->
+<section class="slide bg" style="--bg:url(img/finale.webp)">
+  <div class="shade left"></div>
+  <div class="content final">
+    <div>
+      <div class="kicker in">Twoja kolej</div>
+      <h1 class="in" style="--d:1">Zagrajcie!<br><span class="gold">Wesołych Świąt</span> 🎄</h1>
+      <p class="lead in" style="--d:2">Otwórz stronę na telewizorze, zeskanuj kod telefonem i wybierz grę.<br>
+      <span class="url">swiateczne-granie-production.up.railway.app</span></p>
+      <p class="note in" style="--d:3">Pomysł na własną grę? Skopiuj prompty ze slajdu 6 i zmień temat: urodziny, wesele, Wielkanoc…</p>
+    </div>
+    <div class="qr in" style="--d:2"><img src="img/qr.svg" alt="Kod QR do gry"><span>zeskanuj i graj</span></div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<div id="hud">
+  <button id="prev" aria-label="Poprzedni">‹</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Następny">›</button>
+  <button id="fs" aria-label="Pełny ekran" title="Pełny ekran (F)">⛶</button>
+</div>
+<div id="progress"><i></i></div>
+
+<script src="prompts.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
